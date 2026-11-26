@@ -93,6 +93,12 @@
         <div class="editor-header">
           <div class="tabs-bar scroller-x" id="tabsBar" role="tablist" aria-label="Open files"></div>
           <div class="editor-actions">
+            <button type="button" class="action-btn" id="runBtn" title="Run in Terminal (F5)">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="#89d185" aria-hidden="true">
+                <path d="M4 2.5v11l9-5.5-9-5.5z"/>
+              </svg>
+              <span class="btn-label">Run</span>
+            </button>
             <button type="button" class="action-btn" id="wrapToggleBtn" title="Toggle Word Wrap (Alt+Z)" aria-pressed="false">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M2 3h12v1.5H2V3zm0 4h9.5a2.5 2.5 0 0 1 0 5H9.8l1.1 1.1-1.06 1.06L6.9 11.25l2.94-2.94 1.06 1.06L9.8 10.5h1.7a1 1 0 0 0 0-2H2V7zm0 4h3.5v1.5H2V11z"/>
@@ -130,6 +136,58 @@
             <pre class="code-pre"><code id="codeContent" class="language-python"></code></pre>
           </div>
         </div>
+
+        <!-- Integrated Windows Terminal Panel -->
+        <section class="terminal-panel" id="terminalPanel" hidden aria-label="Integrated Terminal">
+          <div class="terminal-resizer" id="terminalResizer" aria-hidden="true"></div>
+          <div class="terminal-header">
+            <div class="terminal-tabs">
+              <span class="terminal-tab active">TERMINAL</span>
+              <span class="terminal-shell-badge">pwsh — Windows PowerShell</span>
+            </div>
+            <div class="terminal-actions">
+              <button type="button" class="term-icon-btn" id="termRunBtn" title="Run active practical (F5)" aria-label="Run active practical">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="#89d185" aria-hidden="true">
+                  <path d="M4 2.5v11l9-5.5-9-5.5z"/>
+                </svg>
+              </button>
+              <button type="button" class="term-icon-btn" id="termCopyBtn" title="Copy terminal output" aria-label="Copy terminal output">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5.5a.5.5 0 0 1 .5-.5H3v1.5h-.5a.5.5 0 0 0-.5.5v6.5a.5.5 0 0 0 .5.5H9a.5.5 0 0 0 .5-.5V13H11v.5A2 2 0 0 1 9 15.5H2.5A2 2 0 0 1 .5 13.5V7A2 2 0 0 1 2.5 5H2z"/>
+                </svg>
+              </button>
+              <button type="button" class="term-icon-btn" id="termClearBtn" title="Clear terminal (cls)" aria-label="Clear terminal">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M10 3h3v1h-1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4H3V3h3V2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1zM5 4v9h6V4H5zm2 1.5h1v6H7v-6zm2 0h1v6H9v-6z"/>
+                </svg>
+              </button>
+              <button type="button" class="term-icon-btn" id="termMaxBtn" title="Maximize Panel Size" aria-label="Maximize Panel Size" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M3.646 9.854a.5.5 0 0 0 .708 0L8 6.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708z"/>
+                </svg>
+              </button>
+              <button type="button" class="term-icon-btn" id="termCloseBtn" title="Close Panel (Ctrl+`)" aria-label="Close Terminal">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="terminal-body scroller" id="terminalBody">
+            <div class="terminal-output" id="terminalOutput"></div>
+            <form class="terminal-prompt-line" id="terminalForm" autocomplete="off">
+              <span class="term-prompt">PS C:\NLP\codes&gt;</span>
+              <input
+                type="text"
+                id="terminalInput"
+                class="terminal-input"
+                aria-label="Terminal command input"
+                spellcheck="false"
+                placeholder="Type 'help', 'dir', 'cls', or 'python Practical_1_Morphology.py'"
+              >
+            </form>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -142,6 +200,12 @@
           </svg>
           <span>Instant</span>
         </span>
+        <button type="button" class="status-btn" id="terminalToggleBtn" title="Toggle Terminal (Ctrl+`)" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M2 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H2zm0 1h12v8H2V4zm2.146 2.146a.5.5 0 0 0 0 .708L5.793 8.5 4.146 10.146a.5.5 0 0 0 .708.708l2-2a.5.5 0 0 0 0-.708l-2-2a.5.5 0 0 0-.708 0zM8 10a.5.5 0 0 0 0 1h3.5a.5.5 0 0 0 0-1H8z"/>
+          </svg>
+          <span>Terminal</span>
+        </button>
         <span class="status-item" id="statusFileLabel">Practical 1 of 9</span>
         <span class="status-item status-toast" id="statusToast" role="status" aria-live="polite"></span>
       </div>
@@ -149,8 +213,13 @@
         <span class="status-item" id="statusLines">0 lines</span>
         <span class="status-item" id="statusChars">0 chars</span>
         <span class="status-item">UTF-8</span>
-        <span class="status-item">LF</span>
         <span class="status-item">Python</span>
+        <button type="button" class="status-btn" id="fullscreenBtn" title="Toggle Full Screen (F11)" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M1.5 1h4v1.5h-2.5v2.5h-1.5v-4zm9 0h4v4h-1.5v-2.5h-2.5v-1.5zm-9 9h1.5v2.5h2.5v1.5h-4v-4zm11.5 2.5v-2.5h1.5v4h-4v-1.5h2.5z"/>
+          </svg>
+          <span id="fullscreenBtnText">Full Screen</span>
+        </button>
       </div>
     </footer>
   </div>

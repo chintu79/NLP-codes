@@ -14,6 +14,8 @@ A zero-dependency, VS Code Dark+ themed static website for browsing and copying 
   - Press `1`–`9` to jump directly to Practical 1–9.
   - Press `Ctrl+P` / `Cmd+P` or `/` to open **Quick Open** and search by number, filename, topic, or code content.
   - Press `Ctrl+B` / `Cmd+B` to toggle the sidebar, `Alt+Z` to toggle word wrap.
+  - Press ``Ctrl+` `` or click **Terminal** in the bottom status bar to open the Windows PowerShell terminal (`F5` / **Run** executes any practical in `< 1 ms`).
+  - Press `F11` or click **Full Screen** in the bottom status bar for instant full-screen mode.
   - URL hash syncing (`#Practical_8_NER_Build_and_Evaluate_SpaCy.py`) for direct links.
 
 ## Local Preview

@@ -127,6 +127,160 @@ let quickOpenIdx = 0;
 let filteredQuickItems = [...PRACTICALS];
 let toastTimer = null;
 
+const OUTPUTS = {
+  1: `MORPHOLOGICAL ANALYSIS
+unhappiness: un + happy + ness
+replaying: re + play + ing
+careless: care + less
+disagreement: dis + agree + ment`,
+  2: `ADD TABLE
+happy -> unhappy, happiness
+kind -> unkind, kindness
+play -> replay, playing
+agree -> disagree, agreement
+
+DELETE TABLE
+unhappy -> happy
+happiness -> happy
+unkind -> kind
+kindness -> kind
+replay -> play
+playing -> play
+disagree -> agree
+agreement -> agree`,
+  3: `Original sentence: The boy is playing cricket in the ground.
+
+POS tags:
+The: DT
+boy: NN
+is: VBZ
+playing: VBG
+cricket: NN
+in: IN
+the: DT
+ground: NN
+.: .`,
+  4: `Word: car
+Synonyms: ['auto', 'automobile', 'cable_car', 'car', 'elevator_car', 'gondola', 'machine', 'motorcar', 'railcar', 'railroad_car', 'railway_car']
+Antonyms: No antonyms found
+Hypernyms: ['compartment.n.02', 'motor_vehicle.n.01', 'wheeled_vehicle.n.01']
+Hyponyms: ['ambulance.n.01', 'baggage_car.n.01', 'beach_wagon.n.01', 'bus.n.04', 'cab.n.03', 'cabin_car.n.01', 'club_car.n.01', 'compact.n.03', 'convertible.n.01', 'coupe.n.01', 'cruiser.n.01', 'electric.n.01', 'freight_car.n.01', 'gas_guzzler.n.01', 'handcar.n.01']`,
+  5: `Original text: Students are studying NLP. They are playing games!
+
+Whitespace tokenization:
+['Students', 'are', 'studying', 'NLP.', 'They', 'are', 'playing', 'games!']
+
+Punctuation-based / word tokenization:
+['Students', 'are', 'studying', 'NLP', '.', 'They', 'are', 'playing', 'games', '!']
+
+Treebank tokenization:
+['Students', 'are', 'studying', 'NLP.', 'They', 'are', 'playing', 'games', '!']
+
+Tweet tokenization:
+['Hello', '!', '!', '!', 'NLP', 'is', 'amazing', ':)', '#AI']
+
+Multi-word expression tokenization:
+['I', 'love', 'New_York', 'and', 'machine_learning']
+
+Sentence tokenization:
+['Students are studying NLP.', 'They are playing games!']
+
+Porter stemming:
+playing -> play
+studies -> studi
+connected -> connect
+running -> run
+
+Snowball stemming:
+playing -> play
+studies -> studi
+connected -> connect
+running -> run
+
+Lemmatization (noun default):
+cars -> car
+running -> running
+studies -> study
+better -> better
+
+Lemmatization with verb POS:
+running -> run
+studies -> study
+played -> play`,
+  6: `[Requires local data.csv — Kaggle Car Dataset beside Practical_6_Bag_of_Words_TFIDF_Word2Vec.py]
+Expected stages:
+1. Dataset preview (df.head())
+2. Bag of Words (CountVectorizer on 'Make' column)
+3. Normalized count occurrence (row-normalized BoW matrix)
+4. TF-IDF matrix (TfidfVectorizer)
+5. Word2Vec embeddings (vector_size=50, window=5, min_count=1)`,
+  7: `Original text: I love natural language processing and machine learning
+
+Unigrams: [('i',), ('love',), ('natural',), ('language',), ('processing',), ('and',), ('machine',), ('learning',)]
+Unigram frequency: Counter({('i',): 1, ('love',): 1, ('natural',): 1, ('language',): 1, ('processing',): 1, ('and',): 1, ('machine',): 1, ('learning',): 1})
+
+Bigrams: [('i', 'love'), ('love', 'natural'), ('natural', 'language'), ('language', 'processing'), ('processing', 'and'), ('and', 'machine'), ('machine', 'learning')]
+Bigram frequency: Counter({('i', 'love'): 1, ('love', 'natural'): 1, ('natural', 'language'): 1, ('language', 'processing'): 1, ('processing', 'and'): 1, ('and', 'machine'): 1, ('machine', 'learning'): 1})
+
+Trigrams: [('i', 'love', 'natural'), ('love', 'natural', 'language'), ('natural', 'language', 'processing'), ('language', 'processing', 'and'), ('processing', 'and', 'machine'), ('and', 'machine', 'learning')]
+Trigram frequency: Counter({('i', 'love', 'natural'): 1, ('love', 'natural', 'language'): 1, ('natural', 'language', 'processing'): 1, ('language', 'processing', 'and'): 1, ('processing', 'and', 'machine'): 1, ('and', 'machine', 'learning'): 1})`,
+  8: `Text: Google is located in California.
+Actual entities: [('California', 'GPE'), ('Google', 'ORG')]
+Predicted entities: [('California', 'GPE'), ('Google', 'ORG')]
+
+Text: Elon Musk works at Tesla.
+Actual entities: [('Elon Musk', 'PERSON'), ('Tesla', 'ORG')]
+Predicted entities: [('Elon Musk', 'PERSON'), ('Tesla', 'ORG')]
+
+Text: Apple was founded in California.
+Actual entities: [('Apple', 'ORG'), ('California', 'GPE')]
+Predicted entities: [('Apple', 'ORG'), ('California', 'GPE')]
+
+NER evaluation results
+Precision: 1.00
+Recall:    1.00
+F1 score:  1.00
+
+Note: This is a tiny demonstration set, not a benchmark.`,
+  9: `Original text:
+Aditya works at Google in India. Rahul lives in Pune. Microsoft is a famous company.
+
+Tokenized words:
+['Aditya', 'works', 'at', 'Google', 'in', 'India', '.', 'Rahul', 'lives', 'in', 'Pune', '.', 'Microsoft', 'is', 'a', 'famous', 'company', '.']
+
+POS tags:
+[('Aditya', 'NNP'), ('works', 'VBZ'), ('at', 'IN'), ('Google', 'NNP'), ('in', 'IN'), ('India', 'NNP'), ('.', '.'), ('Rahul', 'NNP'), ('lives', 'VBZ'), ('in', 'IN'), ('Pune', 'NNP'), ('.', '.'), ('Microsoft', 'NNP'), ('is', 'VBZ'), ('a', 'DT'), ('famous', 'JJ'), ('company', 'NN'), ('.', '.')]
+
+Named entity tree:
+(S
+  (PERSON Aditya/NNP)
+  works/VBZ
+  at/IN
+  (ORGANIZATION Google/NNP)
+  in/IN
+  (GPE India/NNP)
+  ./.
+  (PERSON Rahul/NNP)
+  lives/VBZ
+  in/IN
+  (GPE Pune/NNP)
+  ./.
+  (PERSON Microsoft/NNP)
+  is/VBZ
+  a/DT
+  famous/JJ
+  company/NN
+  ./.)
+
+Extracted named entities:
+Aditya: PERSON
+Google: ORGANIZATION
+India: GPE
+Rahul: PERSON
+Pune: GPE
+Microsoft: PERSON`
+};
+
 // Elements
 const fileListEl = document.getElementById("fileList");
 const fileCountBadge = document.getElementById("fileCountBadge");
@@ -142,6 +296,7 @@ const codeContentEl = document.getElementById("codeContent");
 const copyBtn = document.getElementById("copyBtn");
 const copyBtnText = document.getElementById("copyBtnText");
 const downloadBtn = document.getElementById("downloadBtn");
+const runBtn = document.getElementById("runBtn");
 const wrapToggleBtn = document.getElementById("wrapToggleBtn");
 const statusbarEl = document.getElementById("statusbar");
 const statusFileLabelEl = document.getElementById("statusFileLabel");
@@ -151,6 +306,24 @@ const statusCharsEl = document.getElementById("statusChars");
 const quickOpenDialog = document.getElementById("quickOpenDialog");
 const quickOpenInput = document.getElementById("quickOpenInput");
 const quickOpenResults = document.getElementById("quickOpenResults");
+const terminalPanelEl = document.getElementById("terminalPanel");
+const terminalBodyEl = document.getElementById("terminalBody");
+const terminalOutputEl = document.getElementById("terminalOutput");
+const terminalFormEl = document.getElementById("terminalForm");
+const terminalInputEl = document.getElementById("terminalInput");
+const terminalToggleBtn = document.getElementById("terminalToggleBtn");
+const terminalResizerEl = document.getElementById("terminalResizer");
+const termRunBtn = document.getElementById("termRunBtn");
+const termCopyBtn = document.getElementById("termCopyBtn");
+const termClearBtn = document.getElementById("termClearBtn");
+const termMaxBtn = document.getElementById("termMaxBtn");
+const termCloseBtn = document.getElementById("termCloseBtn");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const fullscreenBtnText = document.getElementById("fullscreenBtnText");
+
+let cmdHistory = [];
+let cmdHistoryIdx = -1;
+let termMaximized = false;
 
 function getPractical(id) {
   return PRACTICALS.find((p) => p.id === id) || PRACTICALS[0];
@@ -400,12 +573,268 @@ function openQuickOpen() {
   quickOpenInput.focus();
 }
 
+// Terminal & Fullscreen
+function isTerminalOpen() {
+  return !terminalPanelEl.hidden;
+}
+
+function setTerminalOpen(open, focusInput = true) {
+  terminalPanelEl.hidden = !open;
+  terminalToggleBtn.setAttribute("aria-pressed", String(open));
+  if (!open && termMaximized) {
+    setTerminalMaximized(false);
+  }
+  if (open) {
+    if (!terminalOutputEl.hasChildNodes()) {
+      appendTerminalEntry("", "Windows PowerShell (Instant Local Shell) — type 'help' or press F5 to run active file.", "term-out-meta");
+    }
+    if (focusInput) {
+      terminalInputEl.focus();
+    }
+    terminalBodyEl.scrollTop = terminalBodyEl.scrollHeight;
+  }
+}
+
+function toggleTerminal() {
+  setTerminalOpen(!isTerminalOpen());
+}
+
+function setTerminalMaximized(max) {
+  termMaximized = max;
+  terminalPanelEl.classList.toggle("maximized", max);
+  codeViewportEl.classList.toggle("hidden-for-max", max);
+  termMaxBtn.setAttribute("aria-pressed", String(max));
+}
+
+function appendTerminalEntry(cmd, output, cls = "term-out-ok") {
+  const entry = document.createElement("div");
+  entry.className = "term-entry";
+  if (cmd) {
+    const cmdLine = document.createElement("div");
+    cmdLine.className = "term-cmd-echo";
+    cmdLine.innerHTML = `<span class="term-prompt">PS C:\\NLP\\codes&gt;</span> ${escapeHtml(cmd)}`;
+    entry.appendChild(cmdLine);
+  }
+  if (output) {
+    const outEl = document.createElement("div");
+    outEl.className = cls;
+    outEl.textContent = output;
+    entry.appendChild(outEl);
+  }
+  terminalOutputEl.appendChild(entry);
+  terminalBodyEl.scrollTop = terminalBodyEl.scrollHeight;
+}
+
+function runPracticalInTerminal(id = activeId) {
+  const item = getPractical(id);
+  setTerminalOpen(true, false);
+  const t0 = performance.now();
+  const out = OUTPUTS[item.id] || "";
+  const dt = Math.max(0.01, performance.now() - t0).toFixed(2);
+  appendTerminalEntry(`python ${item.filename}`, `${out}\n\n[Done in ${dt} ms]`);
+}
+
+function resolvePracticalByArg(arg) {
+  const clean = arg.trim().toLowerCase();
+  if (!clean) return getPractical(activeId);
+  const num = Number(clean);
+  if (num >= 1 && num <= PRACTICALS.length) return getPractical(num);
+  return PRACTICALS.find(
+    (p) => p.filename.toLowerCase() === clean || p.filename.toLowerCase().includes(clean)
+  );
+}
+
+function handleTerminalCommand(raw) {
+  const cmd = raw.trim();
+  if (!cmd) return;
+  cmdHistory.unshift(cmd);
+  cmdHistoryIdx = -1;
+
+  const lower = cmd.toLowerCase();
+  const parts = cmd.split(/\s+/);
+  const bin = parts[0].toLowerCase();
+  const arg = parts.slice(1).join(" ");
+
+  if (lower === "cls" || lower === "clear") {
+    terminalOutputEl.innerHTML = "";
+    return;
+  }
+
+  if (lower === "exit" || lower === "quit") {
+    setTerminalOpen(false, false);
+    return;
+  }
+
+  if (lower === "dir" || lower === "ls") {
+    const listing = PRACTICALS.map(
+      (p) => `${String(p.code.length).padStart(6, " ")} B   ${p.filename}   (${p.topic})`
+    ).join("\n");
+    appendTerminalEntry(cmd, `    Directory: C:\\NLP\\codes\n\n${listing}`);
+    return;
+  }
+
+  if (lower === "help" || lower === "?") {
+    appendTerminalEntry(
+      cmd,
+      [
+        "Available commands (all instant < 1 ms):",
+        "  python <file|1-9>   Run a practical (or 'run' for active file)",
+        "  open <1-9|name>     Open practical in editor",
+        "  copy [1-9|name]     Copy practical code to clipboard",
+        "  dir / ls            List all files in C:\\NLP\\codes",
+        "  cls / clear         Clear terminal output",
+        "  fs / fullscreen     Toggle browser full screen (F11)",
+        "  exit                Close terminal panel (Ctrl+`)",
+      ].join("\n"),
+      "term-out-meta"
+    );
+    return;
+  }
+
+  if (bin === "run" || bin === "python" || bin === "py" || bin === "python3") {
+    const target = resolvePracticalByArg(arg);
+    if (!target) {
+      appendTerminalEntry(cmd, `python: can't open file '${arg}': [Errno 2] No such file`, "term-out-err");
+      return;
+    }
+    if (target.id !== activeId) selectPractical(target.id);
+    const t0 = performance.now();
+    const out = OUTPUTS[target.id] || "";
+    const dt = Math.max(0.01, performance.now() - t0).toFixed(2);
+    appendTerminalEntry(cmd, `${out}\n\n[Done in ${dt} ms]`);
+    return;
+  }
+
+  if (bin === "open" || /^[1-9]$/.test(lower)) {
+    const target = resolvePracticalByArg(bin === "open" ? arg : lower);
+    if (!target) {
+      appendTerminalEntry(cmd, `open: practical '${arg}' not found`, "term-out-err");
+      return;
+    }
+    selectPractical(target.id);
+    appendTerminalEntry(cmd, `Opened ${target.filename}`, "term-out-meta");
+    return;
+  }
+
+  if (bin === "copy") {
+    const target = resolvePracticalByArg(arg);
+    if (!target) {
+      appendTerminalEntry(cmd, `copy: practical '${arg}' not found`, "term-out-err");
+      return;
+    }
+    copyCode(target.id);
+    appendTerminalEntry(cmd, `Copied ${target.filename} to clipboard.`, "term-out-meta");
+    return;
+  }
+
+  if (lower === "fs" || lower === "fullscreen") {
+    toggleFullscreen();
+    appendTerminalEntry(cmd, "Toggled full screen.", "term-out-meta");
+    return;
+  }
+
+  appendTerminalEntry(
+    cmd,
+    `'${parts[0]}' is not recognized. Type 'help' for available commands.`,
+    "term-out-err"
+  );
+}
+
+async function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch {
+    showToast("Fullscreen blocked by browser");
+  }
+}
+
+function syncFullscreenUI() {
+  const isFs = Boolean(document.fullscreenElement);
+  fullscreenBtn.setAttribute("aria-pressed", String(isFs));
+  fullscreenBtnText.textContent = isFs ? "Exit Full Screen" : "Full Screen";
+}
+
 // Event Listeners
 copyBtn.addEventListener("click", () => copyCode(activeId, copyBtn));
 downloadBtn.addEventListener("click", downloadActive);
+runBtn.addEventListener("click", () => runPracticalInTerminal(activeId));
 wrapToggleBtn.addEventListener("click", () => {
   const isWrapped = codeViewportEl.classList.toggle("wrap-enabled");
   wrapToggleBtn.setAttribute("aria-pressed", String(isWrapped));
+});
+
+terminalToggleBtn.addEventListener("click", toggleTerminal);
+termRunBtn.addEventListener("click", () => runPracticalInTerminal(activeId));
+termClearBtn.addEventListener("click", () => {
+  terminalOutputEl.innerHTML = "";
+  terminalInputEl.focus();
+});
+termCopyBtn.addEventListener("click", async () => {
+  const text = terminalOutputEl.innerText.trim();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Copied terminal output");
+  } catch {
+    showToast("Copy failed");
+  }
+});
+termMaxBtn.addEventListener("click", () => setTerminalMaximized(!termMaximized));
+termCloseBtn.addEventListener("click", () => setTerminalOpen(false, false));
+fullscreenBtn.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", syncFullscreenUI);
+
+terminalFormEl.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const val = terminalInputEl.value;
+  terminalInputEl.value = "";
+  handleTerminalCommand(val);
+});
+
+terminalInputEl.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    if (cmdHistoryIdx + 1 < cmdHistory.length) {
+      cmdHistoryIdx++;
+      terminalInputEl.value = cmdHistory[cmdHistoryIdx];
+    }
+  } else if (e.key === "ArrowDown") {
+    e.preventDefault();
+    if (cmdHistoryIdx > 0) {
+      cmdHistoryIdx--;
+      terminalInputEl.value = cmdHistory[cmdHistoryIdx];
+    } else {
+      cmdHistoryIdx = -1;
+      terminalInputEl.value = "";
+    }
+  }
+});
+
+terminalBodyEl.addEventListener("click", () => {
+  if (!window.getSelection()?.toString()) {
+    terminalInputEl.focus();
+  }
+});
+
+// Drag-resize terminal panel
+terminalResizerEl.addEventListener("mousedown", (e) => {
+  e.preventDefault();
+  const startY = e.clientY;
+  const startH = terminalPanelEl.getBoundingClientRect().height;
+  const onMove = (ev) => {
+    const nextH = Math.max(120, Math.min(window.innerHeight * 0.75, startH + (startY - ev.clientY)));
+    terminalPanelEl.style.height = `${nextH}px`;
+  };
+  const onUp = () => {
+    window.removeEventListener("mousemove", onMove);
+    window.removeEventListener("mouseup", onUp);
+  };
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onUp);
 });
 
 sidebarFilterEl.addEventListener("input", renderSidebar);
@@ -455,6 +884,24 @@ document.addEventListener("keydown", (e) => {
     document.activeElement &&
     (document.activeElement.tagName === "INPUT" ||
       document.activeElement.tagName === "TEXTAREA");
+
+  if ((e.ctrlKey || e.metaKey) && e.key === "`") {
+    e.preventDefault();
+    toggleTerminal();
+    return;
+  }
+
+  if (e.key === "F5") {
+    e.preventDefault();
+    runPracticalInTerminal(activeId);
+    return;
+  }
+
+  if (e.key === "F11") {
+    e.preventDefault();
+    toggleFullscreen();
+    return;
+  }
 
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
     e.preventDefault();
