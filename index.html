@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Fast, zero-friction VS Code themed viewer for NLP Practical Python codes.">
+  <title>NLP Practicals — VS Code</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%231e1e1e'/%3E%3Cpath d='M16.5 3.5L7.5 11.8L4 9.2L2.5 10.3L6 13.5L2.5 16.7L4 17.8L7.5 15.2L16.5 20.5L20.5 18.6V5.4L16.5 3.5ZM16.5 16.2L10.2 12L16.5 7.8V16.2Z' fill='%23007acc'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="workbench" id="workbench">
+    <!-- Title Bar -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="sidebarToggleBtn" aria-label="Toggle Explorer (Ctrl+B)" title="Toggle Explorer (Ctrl+B)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M2 3h12v1.5H2V3zm0 4.25h12v1.5H2v-1.5zm0 4.25h12V13H2v-1.5z"/>
+          </svg>
+        </button>
+        <span class="app-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.5 2.5L8.2 11.1L4.2 8.1L2.5 9.4L6.4 12.8L2.5 16.2L4.2 17.5L8.2 14.5L17.5 21.5L21.5 19.6V4.4L17.5 2.5ZM17.5 16.8L10.8 12.8L17.5 8.8V16.8Z"/>
+          </svg>
+        </span>
+        <span class="titlebar-title">NLP — Visual Studio Code</span>
+      </div>
+
+      <button type="button" class="command-trigger" id="quickOpenBtn" aria-label="Search files and code (Ctrl+P or /)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+        </svg>
+        <span class="command-trigger-text">Search practicals...</span>
+        <kbd class="kbd">Ctrl+P</kbd>
+      </button>
+
+      <div class="titlebar-right">
+        <span class="shortcut-hint" title="Press 1-9 to jump to a practical, C to copy">1–9 jump · C copy</span>
+      </div>
+    </header>
+
+    <div class="main-area">
+      <!-- Activity Bar -->
+      <aside class="activity-bar" aria-label="Activity Bar">
+        <button type="button" class="activity-btn active" id="activityExplorerBtn" aria-label="Explorer" title="Explorer (Ctrl+B)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.8l1.7 2H19.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-11z"/>
+          </svg>
+        </button>
+        <button type="button" class="activity-btn" id="activitySearchBtn" aria-label="Quick Open" title="Quick Open (Ctrl+P)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="M16 16l4.5 4.5"/>
+          </svg>
+        </button>
+      </aside>
+
+      <!-- Sidebar Explorer -->
+      <nav class="sidebar" id="sidebar" aria-label="Explorer">
+        <div class="sidebar-header">
+          <span>EXPLORER</span>
+        </div>
+        <div class="sidebar-filter">
+          <input
+            type="search"
+            id="sidebarFilter"
+            class="sidebar-filter-input"
+            placeholder="Filter files..."
+            aria-label="Filter files in Explorer"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+        <div class="tree-section">
+          <div class="tree-folder" aria-expanded="true">
+            <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M4.646 5.646a.5.5 0 0 1 .708 0L8 8.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z"/>
+            </svg>
+            <span class="folder-name">CODES</span>
+            <span class="file-count" id="fileCountBadge">9</span>
+          </div>
+          <ul class="file-list" id="fileList" role="listbox" aria-label="Python Practical Files"></ul>
+        </div>
+      </nav>
+
+      <!-- Mobile backdrop -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+      <!-- Editor Group -->
+      <main class="editor-group">
+        <!-- Tabs & Actions -->
+        <div class="editor-header">
+          <div class="tabs-bar scroller-x" id="tabsBar" role="tablist" aria-label="Open files"></div>
+          <div class="editor-actions">
+            <button type="button" class="action-btn" id="wrapToggleBtn" title="Toggle Word Wrap (Alt+Z)" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M2 3h12v1.5H2V3zm0 4h9.5a2.5 2.5 0 0 1 0 5H9.8l1.1 1.1-1.06 1.06L6.9 11.25l2.94-2.94 1.06 1.06L9.8 10.5h1.7a1 1 0 0 0 0-2H2V7zm0 4h3.5v1.5H2V11z"/>
+              </svg>
+              <span class="btn-label">Wrap</span>
+            </button>
+            <button type="button" class="action-btn" id="downloadBtn" title="Download .py file">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8.75 2v7.19l2.22-2.22 1.06 1.06L8 12.06 3.97 8.03l1.06-1.06 2.22 2.22V2h1.5zM2 13h12v1.5H2V13z"/>
+              </svg>
+              <span class="btn-label">Download</span>
+            </button>
+            <button type="button" class="action-btn primary" id="copyBtn" title="Copy entire file (C or Ctrl+Shift+C)">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6zM2 5.5a.5.5 0 0 1 .5-.5H3v1.5h-.5a.5.5 0 0 0-.5.5v6.5a.5.5 0 0 0 .5.5H9a.5.5 0 0 0 .5-.5V13H11v.5A2 2 0 0 1 9 15.5H2.5A2 2 0 0 1 .5 13.5V7A2 2 0 0 1 2.5 5H2z"/>
+              </svg>
+              <span id="copyBtnText">Copy Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb" id="breadcrumb">
+          <span class="crumb-folder">codes</span>
+          <span class="crumb-sep" aria-hidden="true">›</span>
+          <span class="py-badge" aria-hidden="true">PY</span>
+          <span class="crumb-file" id="crumbFile">Practical_1_Morphology.py</span>
+          <span class="crumb-topic" id="crumbTopic">Morphology</span>
+        </div>
+
+        <!-- Code Viewport -->
+        <div class="code-viewport scroller" id="codeViewport" tabindex="0">
+          <div class="code-grid" id="codeGrid">
+            <div class="line-numbers" id="lineNumbers" aria-hidden="true"></div>
+            <pre class="code-pre"><code id="codeContent" class="language-python"></code></pre>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="statusbar" id="statusbar">
+      <div class="statusbar-left">
+        <span class="status-item status-remote" title="Static Local Bundle — Instant Access">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M9.5 1.5l-6 7.5h4.5l-1.5 5.5 6-7.5H8l1.5-5.5z"/>
+          </svg>
+          <span>Instant</span>
+        </span>
+        <span class="status-item" id="statusFileLabel">Practical 1 of 9</span>
+        <span class="status-item status-toast" id="statusToast" role="status" aria-live="polite"></span>
+      </div>
+      <div class="statusbar-right">
+        <span class="status-item" id="statusLines">0 lines</span>
+        <span class="status-item" id="statusChars">0 chars</span>
+        <span class="status-item">UTF-8</span>
+        <span class="status-item">LF</span>
+        <span class="status-item">Python</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Quick Open Dialog (Ctrl+P / /) -->
+  <dialog class="quick-open-dialog" id="quickOpenDialog" aria-label="Quick Open Practical">
+    <div class="quick-open-box">
+      <div class="quick-open-input-wrap">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+        </svg>
+        <input
+          type="text"
+          id="quickOpenInput"
+          class="quick-open-input"
+          placeholder="Type practical number, filename, or topic (e.g. NER, TF-IDF, 5)..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <ul class="quick-open-results scroller" id="quickOpenResults" role="listbox"></ul>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
